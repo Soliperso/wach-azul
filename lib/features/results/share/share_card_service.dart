@@ -19,7 +19,10 @@ class ShareCardService {
       throw StateError('score card boundary not found');
     }
 
-    final image = await boundary.toImage(pixelRatio: 3);
+    // Export at story resolution (1080 wide) regardless of the card's
+    // rendered size on screen.
+    final pixelRatio = 1080 / boundary.size.width;
+    final image = await boundary.toImage(pixelRatio: pixelRatio);
     final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     if (byteData == null) {
       throw StateError('could not encode score card');
