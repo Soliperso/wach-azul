@@ -1,0 +1,35 @@
+name: wach_azul_quiz
+description: "Wach/Azul Quiz — a 3-minute heritage language score for Algerian Darja and Kabyle (Taqbaylit). Validation build."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+  supabase_flutter: ^2.9.0
+  record: ^5.2.1
+  share_plus: ^10.1.4
+  flutter_animate: ^4.5.2
+  audioplayers: ^6.4.0
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/audio/darja/
+    - assets/audio/kabyle/
