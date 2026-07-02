@@ -39,7 +39,7 @@ class LanguagePickScreen extends ConsumerWidget {
             OptionTile(
               label: language.label,
               leading: Text(
-                language.flag,
+                language.badge,
                 style: AppTypography.title
                     .copyWith(color: AppColors.amazighBlue),
               ),

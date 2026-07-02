@@ -60,7 +60,7 @@ class _CardContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              language.flag,
+              language.badge,
               style: AppTypography.headline.copyWith(
                 color: AppColors.amazighYellow,
               ),
