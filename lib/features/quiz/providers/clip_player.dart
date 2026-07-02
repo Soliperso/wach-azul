@@ -20,6 +20,17 @@ class ClipPlayer {
 }
 
 final clipPlayerProvider = Provider<ClipPlayer>((ref) {
+  // Playback category: routes to the speaker and — critically for a quiz
+  // people open from social feeds — keeps playing when the phone's mute
+  // switch is on. Without this iOS playback can be silent.
+  AudioPlayer.global.setAudioContext(
+    AudioContext(
+      iOS: AudioContextIOS(
+        category: AVAudioSessionCategory.playback,
+        options: const {},
+      ),
+    ),
+  );
   final player = AudioPlayer();
   ref.onDispose(player.dispose);
   return ClipPlayer(player);
