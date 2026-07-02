@@ -63,6 +63,24 @@ abstract final class AppTypography {
     color: AppColors.inkFaint,
   );
 
+  // Score-card styles (the 9:16 share moment gets its own scale).
+  static const TextStyle cardEmoji = TextStyle(fontSize: 64, height: 1);
+
+  static const TextStyle cardLevel = TextStyle(
+    fontSize: 34,
+    fontWeight: FontWeight.w800,
+    height: 1.15,
+    letterSpacing: -0.5,
+    color: AppColors.onNight,
+  );
+
+  static const TextStyle cardScore = TextStyle(
+    fontSize: 72,
+    fontWeight: FontWeight.w800,
+    height: 1.0,
+    color: AppColors.amazighYellow,
+  );
+
   static const TextStyle timer = TextStyle(
     fontSize: 44,
     fontWeight: FontWeight.w800,

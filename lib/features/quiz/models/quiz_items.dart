@@ -1,4 +1,4 @@
-/// Immutable content models for the three quiz rounds.
+// Immutable content models for the three quiz rounds.
 
 /// Comprehension round: play a clip, pick what it means.
 class ComprehensionItem {

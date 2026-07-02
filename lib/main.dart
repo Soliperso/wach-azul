@@ -13,7 +13,7 @@ Future<void> main() async {
   if (BackendConfig.isConfigured) {
     await Supabase.initialize(
       url: BackendConfig.supabaseUrl,
-      anonKey: BackendConfig.supabaseAnonKey,
+      publishableKey: BackendConfig.supabasePublishableKey,
     );
   }
 
