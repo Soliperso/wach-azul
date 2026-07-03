@@ -43,14 +43,19 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
   }
 
   void _retake() {
-    ref.read(quizControllerProvider.notifier).reset();
+    final controller = ref.read(quizControllerProvider.notifier);
     context.go(AppRoutes.languagePick);
+    // Reset only after this screen is off the tree — resetting while its
+    // providers still watch the session crashes the score computation.
+    WidgetsBinding.instance.addPostFrameCallback((_) => controller.reset());
   }
 
   @override
   Widget build(BuildContext context) {
+    final language = ref.watch(quizControllerProvider).language;
+    // Transient during a retake reset; the router is already leaving.
+    if (language == null) return const SizedBox.shrink();
     final score = ref.watch(quizScoreProvider);
-    final language = ref.watch(quizControllerProvider).language!;
     final save = ref.watch(saveResultProvider);
 
     return Scaffold(

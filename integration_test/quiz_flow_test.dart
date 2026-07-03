@@ -81,5 +81,16 @@ void main() {
     await tester.tap(find.text('Join the waitlist'));
     await tester.pumpAndSettle(const Duration(seconds: 2));
     expect(find.text('You’re on the list!'), findsOneWidget);
+
+    // Retake: back to the card, then reset to a fresh quiz without
+    // crashing (regression test — reset used to race the results screen).
+    await tester.tap(find.text('Back to your score card'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Retake the quiz'));
+    await tester.pumpAndSettle();
+    expect(find.text('Wach rak? Azul!'), findsOneWidget);
+    await tester.tap(find.text('Darja'));
+    await tester.pumpAndSettle();
+    expect(find.text('Start the quiz'), findsOneWidget);
   });
 }

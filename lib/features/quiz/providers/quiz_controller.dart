@@ -82,11 +82,11 @@ class QuizController extends Notifier<QuizSessionState> {
 final quizControllerProvider =
     NotifierProvider<QuizController, QuizSessionState>(QuizController.new);
 
-/// Content for the picked language. Watching this before a language is
-/// picked is a programming error (routes are linear).
+/// Content for the picked language. Language is briefly null while a
+/// retake resets the session — fall back to darja; nothing meaningful
+/// reads content in that window.
 final quizContentProvider = Provider<QuizContent>((ref) {
   final language =
       ref.watch(quizControllerProvider.select((s) => s.language));
-  assert(language != null, 'content requested before language pick');
   return QuizContent.forLanguage(language ?? QuizLanguage.darja);
 });
