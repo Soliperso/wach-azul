@@ -11,7 +11,7 @@ class WachAzulApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     return MaterialApp.router(
-      title: 'Wach / Azul',
+      title: 'Wach & Azul',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       routerConfig: router,

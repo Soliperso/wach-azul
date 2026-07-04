@@ -1,5 +1,5 @@
 name: wach_azul_quiz
-description: "Wach/Azul Quiz — a 3-minute heritage language score for Algerian Darja and Kabyle (Taqbaylit). Validation build."
+description: "Wach & Azul — a playful heritage-language app for kids (Algerian Darja and Kabyle). PRD Phase 1 build."
 publish_to: 'none'
 
 version: 1.0.0+1

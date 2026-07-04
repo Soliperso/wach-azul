@@ -3,20 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Event names — keep in sync with anything downstream that parses logs.
 abstract final class AnalyticsEvents {
-  static const String quizStarted = 'quiz_started';
-  static const String languagePicked = 'language_picked';
-  static const String selfIdPicked = 'self_id_picked';
-  static const String comprehensionDone = 'comprehension_done';
-  static const String productionDone = 'production_done';
-  static const String vocabDone = 'vocab_done';
-  static const String quizCompleted = 'quiz_completed';
-  static const String cardShared = 'card_shared';
-  static const String emailCaptured = 'email_captured';
-  static const String saveFailed = 'save_failed';
+  static const String onboardingDone = 'onboarding_done';
+  static const String unitStarted = 'unit_started';
+  static const String unitCompleted = 'unit_completed';
+  static const String gameDone = 'game_done';
+  static const String wordAttempted = 'word_attempted';
+  static const String stickerEarned = 'sticker_earned';
+  static const String parentZoneOpened = 'parent_zone_opened';
+  static const String limitReached = 'limit_reached';
 }
 
-/// v1 analytics: structured debug logging only. No third-party SDK —
-/// completions and email rate are measured in Supabase (see docs/METRICS.md).
+/// v1 analytics: structured debug logging only. No third-party SDK — the
+/// Kids Category forbids third-party tracking outright (PRD §7).
 class Analytics {
   const Analytics();
 

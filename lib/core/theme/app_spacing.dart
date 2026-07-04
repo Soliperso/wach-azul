@@ -8,13 +8,18 @@ abstract final class AppSpacing {
   static const double xxl = 32;
   static const double xxxl = 48;
 
-  /// Max content width so layouts stay neat on wide screens (iPad).
+  /// Max content width so layouts stay neat on wide screens.
   static const double contentMaxWidth = 480;
+
+  /// Minimum hit target for kid-facing controls (PRD §5: oversized
+  /// touch targets for small fingers).
+  static const double kidTapTarget = 72;
 }
 
 abstract final class AppRadius {
-  static const double sm = 10;
-  static const double md = 16;
-  static const double lg = 24;
+  static const double sm = 12;
+  static const double md = 18;
+  static const double lg = 28;
+  static const double xl = 36;
   static const double pill = 999;
 }

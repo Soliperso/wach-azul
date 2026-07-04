@@ -1,4 +1,32 @@
-# STATE — Wach/Azul Quiz
+# STATE — Wach & Azul (kids app)
+
+## Session 2026-07-03 (pivot) — full rebuild as kids app
+
+### What changed
+- **Product pivot executed**: repo rebuilt as the PRD Phase 1 kids app
+  (docs/PRD.md — ages 3–8, Darja + Kabyle, games/voice/celebrations).
+  Final adult-quiz state preserved in checkpoint commit d608a5b, then
+  quiz/results/waitlist code deleted.
+- **Foundation**: playful token overhaul (brighter palette + tints, chunky
+  type scale, emoji size tokens, kidTapTarget), Fenni fennec mascot
+  (CustomPaint, 4 moods), BouncyCard pressable surface, curriculum models
+  + DRAFT content (5 units × 6 words × 2 languages, shared concept ids),
+  ProgressStore (local JSON via path_provider; profile, completed units,
+  stickers, word counts, daily time limit with date rollover), parental
+  gate challenge, new GoRouter map with profile redirect.
+- **Audio**: 60 placeholder TTS clips generated via
+  tool/gen_placeholder_audio.sh (Majed/Arabic for Darja, Thomas/French
+  for Kabyle) — DRAFT, must not ship (assets/audio/README.md).
+- **Screens** built by three parallel agents: onboarding + parent zone
+  (gate, progress, time limits), lesson flow (meet words → tap-what-you-
+  hear → memory match → say-it-with-Fenni → night celebration + sticker),
+  home journey map + sticker book + test suite.
+- Supabase untouched (client wiring reserved for later phases; app is
+  fully offline/on-device — PRD §7).
+
+### Launch blockers (unchanged discipline)
+- Ahmed: native-speaker review of all DRAFT words/spellings; real
+  recordings to replace TTS placeholders; then TestFlight.
 
 ## Session 2026-07-03 (later) — visual polish pass
 

@@ -1,14 +1,21 @@
 # Audio assets — PLACEHOLDERS, replace before launch
 
-Every `comp_N.wav` here is macOS text-to-speech standing in for Ahmed's
-real recordings (ROADMAP Week 0): Darja spoken by the Arabic voice
-"Majed" from Arabic-script renderings, Kabyle by the French voice
-"Thomas" from phonetic Latin spellings. Pronunciation is approximate by
-nature — these must not ship. To replace:
+Every `<concept_id>.wav` here is macOS text-to-speech standing in for real
+native recordings (PRD §9 Phase 1 blocker — placeholder TTS must never
+ship to kids). Darja is spoken by the Arabic voice "Majed" from
+Arabic-script renderings, Kabyle by the French voice "Thomas" from
+French-phonetic spellings. Pronunciation is approximate by nature.
 
-1. Record the phrase whose Latin-script transcript is in
-   `lib/features/quiz/content/darja_content.dart` / `kabyle_content.dart`
-   (`transcript` field of `comp_N`). Phone mic is fine — authenticity > polish.
-2. Export as `.wav` (or update the `audioAsset` extension in the content
-   file if you use `.m4a` — `audioplayers` handles both).
+Regenerate all clips: `bash tool/gen_placeholder_audio.sh` (the id → TTS
+text mapping lives in that script).
+
+To replace with real recordings:
+1. Record the word whose Latin transcript is in
+   `lib/features/curriculum/content/darja_units.dart` /
+   `kabyle_units.dart` (`latin` field; the file name is the word's `id`).
+   Phone mic is fine — authenticity > polish. A grandparent's voice is
+   even better (PRD §3.7).
+2. Export as `.wav` (or change the extension in
+   `CurriculumUnit.audioAsset` if you use `.m4a` — audioplayers handles
+   both).
 3. Overwrite the file here, keeping the same name. No code changes needed.

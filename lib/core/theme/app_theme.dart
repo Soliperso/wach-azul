@@ -44,7 +44,7 @@ abstract final class AppTheme {
           foregroundColor: AppColors.surface,
           disabledBackgroundColor: AppColors.sandDeep,
           disabledForegroundColor: AppColors.inkFaint,
-          minimumSize: const Size.fromHeight(56),
+          minimumSize: const Size.fromHeight(64),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.pill),
           ),

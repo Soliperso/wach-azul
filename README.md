@@ -1,57 +1,54 @@
-# Wach/Azul Quiz
+# Wach & Azul
 
-> **Direction pivot (2026-07-03):** the product is now a kids' (3–8)
-> heritage-language learning app — see `docs/PRD.md`. The code in this repo
-> is the pre-pivot quiz prototype; its foundations (stack, theme tokens,
-> audio/recording, repositories) carry forward.
+A playful iOS app for diaspora kids (3–8, parent-supervised) to learn
+their heritage languages — **Algerian Darja** and **Kabyle (Taqbaylit)** —
+through games, voice play, and a fennec mascot named Fenni. Full product
+vision in `docs/PRD.md`; this build is PRD Phase 1 (playable core).
 
-A 3-minute shareable quiz that scores how well diaspora users speak their
-heritage language — **Algerian Darja** and **Kabyle (Taqbaylit)**. This was
-the original validation build: quiz → 9:16 score card → share → optional
-email capture.
+> History: this repo previously held an adult "3-minute quiz" validation
+> build. The pivot is documented in `docs/PRD.md`; the final quiz state is
+> preserved in the checkpoint commit tagged in `docs/ROADMAP.md`'s banner.
 
 ## Run it
 
 ```sh
-flutter run          # local stub backend — full quiz works offline
+flutter run          # fully offline — progress is stored on-device
 ```
 
-Against the live Supabase project (keys live in the gitignored `env.json`,
-never in source):
+Supabase keys (gitignored `env.json`, project ref `fvkgqtvlvldepguyyfhy`)
+are optional and reserved for later phases:
 
 ```sh
 flutter run --dart-define-from-file=env.json
 ```
 
-`env.json` holds `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for the
-`wach-azul-quiz` project (ref `fvkgqtvlvldepguyyfhy`, eu-west-3). If it's
-missing, copy the URL and publishable key from Supabase Studio → Settings →
-API Keys. Plain `--dart-define=...` still works too.
-
-iOS only, portrait only. Requires the microphone for the speaking round
-(recordings are scored as attempt-vs-skip and deleted immediately).
+iOS only, portrait only. The microphone is used for voice play
+(recordings are checked for "did they try" and deleted immediately —
+never stored, PRD §7).
 
 ## Test
 
 ```sh
-flutter test                                      # unit tests
-flutter test integration_test -d <simulator-id>  # full-flow E2E
+flutter test         # content invariants · progress store · gate · smoke
 ```
 
 ## Structure
 
 ```
 lib/
-  core/         theme tokens · routing · repositories · analytics
+  core/           theme tokens · routing · progress store · audio · analytics
   features/
-    quiz/       screens 1–5 (language, self-ID, listening, speaking, speed)
-    results/    scoring · tier names · 9:16 score card · share
-    waitlist/   email capture
-assets/audio/   darja/ kabyle/ clips (placeholders — see assets/audio/README.md)
-supabase/       migrations (RLS inline) · score-production stub
-docs/PRD.md     current product doc — the kids' app the repo is pivoting to
-docs/METRICS.md SQL for tracking completions / email rate in Supabase Studio
+    onboarding/   welcome → language track → kid profile
+    home/         journey map · sticker book · session time limit
+    lesson/       meet-the-words → tap-what-you-hear → memory match →
+                  say-it-with-Fenni → celebration
+    curriculum/   models + DRAFT word content (5 units × 6 words × 2 langs)
+    parent/       parental gate (math) · parent zone (progress, limits)
+assets/audio/     darja/ kabyle/ word clips (TTS placeholders — see README)
+tool/             gen_placeholder_audio.sh
+docs/PRD.md       the product document (kids app, full vision)
 ```
 
-Content note: quiz phrases, vocab, and tier names are drafts pending
-Ahmed's native-speaker review; audio clips are placeholder chimes.
+Content note: all words, spellings, and TTS clips are DRAFTS pending
+Ahmed's native-speaker review — flagged in the content files and
+`assets/audio/README.md`. They must not ship to real kids.
