@@ -1,3 +1,7 @@
+# Backend keys — env.json feeds --dart-define-from-file and never lands in git
+# (publishable key only; still kept out of source per CLAUDE.md).
+env.json
+
 # Miscellaneous
 *.class
 *.log

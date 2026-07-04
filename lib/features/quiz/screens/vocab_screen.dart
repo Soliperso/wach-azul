@@ -34,12 +34,13 @@ class _VocabScreenState extends ConsumerState<VocabScreen>
   @override
   void initState() {
     super.initState();
-    _timer = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: _itemSeconds),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed) _timeOut();
-      });
+    _timer =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(seconds: _itemSeconds),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed) _timeOut();
+        });
     _timer.forward();
   }
 
@@ -108,17 +109,25 @@ class _VocabScreenState extends ConsumerState<VocabScreen>
                 minHeight: 10,
                 backgroundColor: AppColors.sandDeep,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  _timer.value > 0.7 ? AppColors.error : AppColors.amazighYellow,
+                  _timer.value > 0.7
+                      ? AppColors.error
+                      : AppColors.amazighYellow,
                 ),
               ),
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          Text('Quick — which one is…', style: AppTypography.caption,
-              textAlign: TextAlign.center),
+          Text(
+            'Quick — which one is…',
+            style: AppTypography.caption,
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: AppSpacing.s),
-          Text(item.prompt,
-              style: AppTypography.headline, textAlign: TextAlign.center),
+          Text(
+            item.prompt,
+            style: AppTypography.headline,
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: AppSpacing.xl),
           for (var i = 0; i < item.options.length; i++) ...[
             OptionTile(

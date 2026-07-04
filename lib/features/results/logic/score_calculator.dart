@@ -49,20 +49,21 @@ QuizScore computeScore({
     }
   }
 
-  final productionAttempts =
-      session.productionAttempts.where((attempted) => attempted).length;
+  final productionAttempts = session.productionAttempts
+      .where((attempted) => attempted)
+      .length;
 
   final comprehensionTotal = content.comprehension.length;
   final vocabTotal = content.vocab.length;
   final productionTotal = content.production.length;
 
-  final weighted = (comprehensionCorrect / comprehensionTotal) * 40 +
+  final weighted =
+      (comprehensionCorrect / comprehensionTotal) * 40 +
       (vocabCorrect / vocabTotal) * 40 +
       (productionAttempts / productionTotal) * 20;
   final finalScore = weighted.round();
 
-  final tier =
-      levelTiers.firstWhere((tier) => finalScore >= tier.minScore);
+  final tier = levelTiers.firstWhere((tier) => finalScore >= tier.minScore);
 
   return QuizScore(
     comprehensionCorrect: comprehensionCorrect,

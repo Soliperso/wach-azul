@@ -27,7 +27,17 @@ class RoundHeader extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(roundLabel.toUpperCase(), style: AppTypography.label),
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.m,
+                vertical: AppSpacing.xs,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.sandDeep,
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+              ),
+              child: Text(roundLabel.toUpperCase(), style: AppTypography.label),
+            ),
             Text('$current / $total', style: AppTypography.label),
           ],
         ),
@@ -38,8 +48,9 @@ class RoundHeader extends StatelessWidget {
             value: current / total,
             minHeight: 6,
             backgroundColor: AppColors.sandDeep,
-            valueColor:
-                const AlwaysStoppedAnimation<Color>(AppColors.terracotta),
+            valueColor: const AlwaysStoppedAnimation<Color>(
+              AppColors.terracotta,
+            ),
           ),
         ),
       ],

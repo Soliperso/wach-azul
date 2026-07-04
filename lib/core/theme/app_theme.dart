@@ -46,7 +46,7 @@ abstract final class AppTheme {
           disabledForegroundColor: AppColors.inkFaint,
           minimumSize: const Size.fromHeight(56),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.md),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
           ),
           textStyle: AppTypography.bodyStrong,
           elevation: 0,
@@ -85,9 +85,7 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.ink,
-        contentTextStyle: AppTypography.body.copyWith(
-          color: AppColors.surface,
-        ),
+        contentTextStyle: AppTypography.body.copyWith(color: AppColors.surface),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.sm),

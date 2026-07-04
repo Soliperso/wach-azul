@@ -28,6 +28,16 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+# Icon master lives in assets/icon/icon.png (generated from the night
+# score-card palette + yaz/DZ badge motif); regenerate the iOS set with
+# `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  ios: true
+  android: false
+  image_path: assets/icon/icon.png
+  remove_alpha_ios: true
 
 flutter:
   uses-material-design: true

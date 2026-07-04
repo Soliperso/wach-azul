@@ -107,16 +107,20 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
             ),
             child: Column(
               children: [
-                Text(prompt.instruction,
-                    style: AppTypography.title, textAlign: TextAlign.center),
+                Text(
+                  prompt.instruction,
+                  style: AppTypography.title,
+                  textAlign: TextAlign.center,
+                ),
                 if (done) ...[
                   const SizedBox(height: AppSpacing.l),
                   Text('One way to say it:', style: AppTypography.caption),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     prompt.example,
-                    style: AppTypography.bodyStrong
-                        .copyWith(color: AppColors.teal),
+                    style: AppTypography.bodyStrong.copyWith(
+                      color: AppColors.teal,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -124,13 +128,13 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          if (!done) RecordButton(
-            isRecording: _isRecording,
-            onTap: _toggleRecording,
-          ),
+          if (!done)
+            RecordButton(isRecording: _isRecording, onTap: _toggleRecording),
           if (done)
             Text(
-              _attempted! ? 'Respect — you went for it. 🎤' : 'Skipped. No judgment. (Some judgment.)',
+              _attempted!
+                  ? 'Respect — you went for it. 🎤'
+                  : 'Skipped. No judgment. (Some judgment.)',
               style: AppTypography.bodySoft,
               textAlign: TextAlign.center,
             ),
@@ -148,9 +152,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
       bottomAction: done
           ? ElevatedButton(
               onPressed: _next,
-              child: Text(_itemIndex + 1 >= prompts.length
-                  ? 'Next round'
-                  : 'Continue'),
+              child: Text(
+                _itemIndex + 1 >= prompts.length ? 'Next round' : 'Continue',
+              ),
             )
           : TextButton(
               onPressed: _isRecording ? null : _skip,

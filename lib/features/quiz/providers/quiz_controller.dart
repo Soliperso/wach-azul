@@ -86,7 +86,6 @@ final quizControllerProvider =
 /// retake resets the session — fall back to darja; nothing meaningful
 /// reads content in that window.
 final quizContentProvider = Provider<QuizContent>((ref) {
-  final language =
-      ref.watch(quizControllerProvider.select((s) => s.language));
+  final language = ref.watch(quizControllerProvider.select((s) => s.language));
   return QuizContent.forLanguage(language ?? QuizLanguage.darja);
 });

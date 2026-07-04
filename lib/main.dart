@@ -6,6 +6,13 @@ import 'app.dart';
 import 'core/data/backend_config.dart';
 
 Future<void> main() async {
+  await bootstrap();
+  runApp(const ProviderScope(child: WachAzulApp()));
+}
+
+/// Shared startup for main() and the integration test — the test pumps the
+/// widget tree itself, so backend init must not live only inside main().
+Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Keys come from --dart-define only; without them the app runs on the
@@ -16,6 +23,4 @@ Future<void> main() async {
       publishableKey: BackendConfig.supabasePublishableKey,
     );
   }
-
-  runApp(const ProviderScope(child: WachAzulApp()));
 }

@@ -50,8 +50,9 @@ class SelfIdScreen extends ConsumerWidget {
         onPressed: session.selfRating == null
             ? null
             : () {
-                ref.read(analyticsProvider).log(AnalyticsEvents.selfIdPicked,
-                    {'rating': session.selfRating!.dbValue});
+                ref.read(analyticsProvider).log(AnalyticsEvents.selfIdPicked, {
+                  'rating': session.selfRating!.dbValue,
+                });
                 context.go(AppRoutes.comprehension);
               },
         child: const Text('Continue'),

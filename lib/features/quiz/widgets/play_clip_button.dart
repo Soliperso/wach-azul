@@ -20,19 +20,28 @@ class PlayClipButton extends StatelessWidget {
     return Center(
       child: Column(
         children: [
-          Material(
-            color: AppColors.teal,
-            shape: const CircleBorder(),
-            child: InkWell(
-              onTap: onTap,
-              customBorder: const CircleBorder(),
-              child: SizedBox(
-                width: 96,
-                height: 96,
-                child: Icon(
-                  isPlaying ? Icons.graphic_eq : Icons.play_arrow_rounded,
-                  color: AppColors.surface,
-                  size: 48,
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.m),
+            decoration: const BoxDecoration(
+              color: AppColors.tealTint,
+              shape: BoxShape.circle,
+            ),
+            child: Material(
+              color: AppColors.teal,
+              shape: const CircleBorder(),
+              elevation: 4,
+              shadowColor: AppColors.shadow,
+              child: InkWell(
+                onTap: onTap,
+                customBorder: const CircleBorder(),
+                child: SizedBox(
+                  width: 96,
+                  height: 96,
+                  child: Icon(
+                    isPlaying ? Icons.graphic_eq : Icons.play_arrow_rounded,
+                    color: AppColors.surface,
+                    size: 48,
+                  ),
                 ),
               ),
             ),

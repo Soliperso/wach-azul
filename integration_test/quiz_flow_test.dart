@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:wach_azul_quiz/app.dart';
 import 'package:wach_azul_quiz/features/quiz/content/darja_content.dart';
+import 'package:wach_azul_quiz/main.dart' show bootstrap;
 
 /// End-to-end run of the full quiz on a real device/simulator:
 /// darja → self-ID → 5 listening items → skip 3 speaking prompts →
@@ -13,6 +14,9 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('full quiz flow reaches the score card', (tester) async {
+    // Same startup as main(): initializes Supabase when dart-defines are
+    // set, so the test exercises the live backend end to end.
+    await bootstrap();
     await tester.pumpWidget(const ProviderScope(child: WachAzulApp()));
     await tester.pumpAndSettle();
 

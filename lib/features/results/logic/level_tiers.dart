@@ -21,12 +21,12 @@ class LevelTier {
   final String emoji;
 
   String nameFor(QuizLanguage language) => switch (language) {
-        QuizLanguage.darja => darjaName,
-        QuizLanguage.kabyle => kabyleName,
-        // Mixed track leads with the Darja name — revisit after launch
-        // feedback if "both" takers repost less.
-        QuizLanguage.both => darjaName,
-      };
+    QuizLanguage.darja => darjaName,
+    QuizLanguage.kabyle => kabyleName,
+    // Mixed track leads with the Darja name — revisit after launch
+    // feedback if "both" takers repost less.
+    QuizLanguage.both => darjaName,
+  };
 }
 
 /// Ordered high → low; first tier whose [LevelTier.minScore] fits wins.

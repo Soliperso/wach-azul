@@ -1,0 +1,25 @@
+# Remote project config — pushed with `supabase config push`.
+# Only the settings we deliberately manage are listed; everything else
+# stays at the project's dashboard values.
+
+project_id = "fvkgqtvlvldepguyyfhy"
+
+[auth]
+# The app signs in with signInAnonymously() (see
+# lib/core/data/supabase_quiz_repository.dart) — no accounts in v1.
+enable_anonymous_sign_ins = true
+
+# Everything below pins the hosted-project defaults so `config push`
+# doesn't silently downgrade them to local-dev values (confirmations
+# off, 1s OTP frequency) — the app itself uses no email auth or MFA.
+site_url = "http://localhost:3000"
+additional_redirect_urls = []
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[auth.email]
+enable_confirmations = true
+max_frequency = "1m0s"
+otp_length = 8

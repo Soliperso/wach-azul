@@ -1,9 +1,14 @@
 # Wach/Azul Quiz
 
+> **Direction pivot (2026-07-03):** the product is now a kids' (3–8)
+> heritage-language learning app — see `docs/PRD.md`. The code in this repo
+> is the pre-pivot quiz prototype; its foundations (stack, theme tokens,
+> audio/recording, repositories) carry forward.
+
 A 3-minute shareable quiz that scores how well diaspora users speak their
-heritage language — **Algerian Darja** and **Kabyle (Taqbaylit)**. This is a
-validation build: quiz → 9:16 score card → share → optional email capture.
-Nothing else (see the scope freeze notes in `STATE.md`).
+heritage language — **Algerian Darja** and **Kabyle (Taqbaylit)**. This was
+the original validation build: quiz → 9:16 score card → share → optional
+email capture.
 
 ## Run it
 
@@ -11,13 +16,17 @@ Nothing else (see the scope freeze notes in `STATE.md`).
 flutter run          # local stub backend — full quiz works offline
 ```
 
-With a Supabase project (after applying `supabase/migrations/`):
+Against the live Supabase project (keys live in the gitignored `env.json`,
+never in source):
 
 ```sh
-flutter run \
-  --dart-define=SUPABASE_URL=https://<project>.supabase.co \
-  --dart-define=SUPABASE_PUBLISHABLE_KEY=<key>
+flutter run --dart-define-from-file=env.json
 ```
+
+`env.json` holds `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for the
+`wach-azul-quiz` project (ref `fvkgqtvlvldepguyyfhy`, eu-west-3). If it's
+missing, copy the URL and publishable key from Supabase Studio → Settings →
+API Keys. Plain `--dart-define=...` still works too.
 
 iOS only, portrait only. Requires the microphone for the speaking round
 (recordings are scored as attempt-vs-skip and deleted immediately).
@@ -40,6 +49,7 @@ lib/
     waitlist/   email capture
 assets/audio/   darja/ kabyle/ clips (placeholders — see assets/audio/README.md)
 supabase/       migrations (RLS inline) · score-production stub
+docs/PRD.md     current product doc — the kids' app the repo is pivoting to
 docs/METRICS.md SQL for tracking completions / email rate in Supabase Studio
 ```
 

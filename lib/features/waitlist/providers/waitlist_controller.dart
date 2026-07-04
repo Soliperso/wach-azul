@@ -26,7 +26,9 @@ class WaitlistController extends Notifier<WaitlistStatus> {
     final score = ref.read(quizScoreProvider);
 
     try {
-      await ref.read(quizRepositoryProvider).saveWaitlistEntry(
+      await ref
+          .read(quizRepositoryProvider)
+          .saveWaitlistEntry(
             email: email.trim(),
             language: session.language?.dbValue ?? 'unknown',
             finalLevel: score.tier.nameFor(session.language!),
@@ -41,4 +43,5 @@ class WaitlistController extends Notifier<WaitlistStatus> {
 
 final waitlistControllerProvider =
     NotifierProvider<WaitlistController, WaitlistStatus>(
-        WaitlistController.new);
+      WaitlistController.new,
+    );

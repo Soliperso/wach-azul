@@ -13,8 +13,7 @@ class EmailCaptureScreen extends ConsumerStatefulWidget {
   const EmailCaptureScreen({super.key});
 
   @override
-  ConsumerState<EmailCaptureScreen> createState() =>
-      _EmailCaptureScreenState();
+  ConsumerState<EmailCaptureScreen> createState() => _EmailCaptureScreenState();
 }
 
 class _EmailCaptureScreenState extends ConsumerState<EmailCaptureScreen> {
@@ -47,8 +46,18 @@ class _EmailCaptureScreenState extends ConsumerState<EmailCaptureScreen> {
         body: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.check_circle,
-                color: AppColors.success, size: 64),
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.l),
+              decoration: const BoxDecoration(
+                color: AppColors.successTint,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.check_circle,
+                color: AppColors.success,
+                size: 64,
+              ),
+            ),
             const SizedBox(height: AppSpacing.l),
             Text('You’re on the list!', style: AppTypography.headline),
             const SizedBox(height: AppSpacing.s),
@@ -108,11 +117,12 @@ class _EmailCaptureScreenState extends ConsumerState<EmailCaptureScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ElevatedButton(
-            onPressed:
-                status == WaitlistStatus.submitting ? null : _submit,
-            child: Text(status == WaitlistStatus.submitting
-                ? 'Joining…'
-                : 'Join the waitlist'),
+            onPressed: status == WaitlistStatus.submitting ? null : _submit,
+            child: Text(
+              status == WaitlistStatus.submitting
+                  ? 'Joining…'
+                  : 'Join the waitlist',
+            ),
           ),
           TextButton(
             onPressed: () => context.go(AppRoutes.results),

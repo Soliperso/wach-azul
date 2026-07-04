@@ -91,6 +91,14 @@ class _ComprehensionScreenState extends ConsumerState<ComprehensionScreen> {
         children: [
           PlayClipButton(onTap: _play, isPlaying: _isPlaying),
           const SizedBox(height: AppSpacing.xl),
+          if (answered) ...[
+            Text(
+              'IT SAID',
+              style: AppTypography.label,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+          ],
           Text(
             answered ? '“${item.transcript}”' : 'What does it mean?',
             style: AppTypography.title,
@@ -109,9 +117,7 @@ class _ComprehensionScreenState extends ConsumerState<ComprehensionScreen> {
       ),
       bottomAction: ElevatedButton(
         onPressed: answered ? _next : null,
-        child: Text(
-          _itemIndex + 1 >= items.length ? 'Next round' : 'Continue',
-        ),
+        child: Text(_itemIndex + 1 >= items.length ? 'Next round' : 'Continue'),
       ),
     );
   }

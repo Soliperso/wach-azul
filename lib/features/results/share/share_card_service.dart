@@ -13,8 +13,9 @@ class ShareCardService {
   const ShareCardService();
 
   Future<void> shareCard(GlobalKey boundaryKey) async {
-    final boundary = boundaryKey.currentContext?.findRenderObject()
-        as RenderRepaintBoundary?;
+    final boundary =
+        boundaryKey.currentContext?.findRenderObject()
+            as RenderRepaintBoundary?;
     if (boundary == null) {
       throw StateError('score card boundary not found');
     }
@@ -34,11 +35,13 @@ class ShareCardService {
 
     await Share.shareXFiles(
       [XFile(file.path, mimeType: 'image/png')],
-      text: 'How well do YOU really speak your mother tongue? '
+      text:
+          'How well do YOU really speak your mother tongue? '
           '3 minutes. Be honest.',
     );
   }
 }
 
-final shareCardServiceProvider =
-    Provider<ShareCardService>((ref) => const ShareCardService());
+final shareCardServiceProvider = Provider<ShareCardService>(
+  (ref) => const ShareCardService(),
+);

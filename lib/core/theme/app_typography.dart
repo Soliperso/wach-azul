@@ -75,10 +75,18 @@ abstract final class AppTypography {
   );
 
   static const TextStyle cardScore = TextStyle(
-    fontSize: 72,
+    fontSize: 56,
     fontWeight: FontWeight.w800,
     height: 1.0,
     color: AppColors.amazighYellow,
+  );
+
+  /// Oversized decorative glyph (the yaz watermark on the score card).
+  static const TextStyle cardWatermark = TextStyle(
+    fontSize: 220,
+    fontWeight: FontWeight.w800,
+    height: 1.0,
+    color: AppColors.onNightFill,
   );
 
   static const TextStyle timer = TextStyle(

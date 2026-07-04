@@ -18,11 +18,11 @@ class QuizResultRecord {
   final String finalLevel;
 
   Map<String, dynamic> toJson() => {
-        'language': language,
-        'self_rating': selfRating,
-        'comprehension_score': comprehensionScore,
-        'vocab_score': vocabScore,
-        'production_attempted': productionAttempted,
-        'final_level': finalLevel,
-      };
+    'language': language,
+    'self_rating': selfRating,
+    'comprehension_score': comprehensionScore,
+    'vocab_score': vocabScore,
+    'production_attempted': productionAttempted,
+    'final_level': finalLevel,
+  };
 }

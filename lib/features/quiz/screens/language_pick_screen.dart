@@ -17,15 +17,27 @@ class LanguagePickScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final picked =
-        ref.watch(quizControllerProvider.select((s) => s.language));
+    final picked = ref.watch(quizControllerProvider.select((s) => s.language));
 
     return QuizScaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: AppSpacing.xxl),
-          Text('Wach rak? Azul!', style: AppTypography.display),
+          Text.rich(
+            TextSpan(
+              children: [
+                const TextSpan(text: 'Wach rak? '),
+                TextSpan(
+                  text: 'Azul!',
+                  style: AppTypography.display.copyWith(
+                    color: AppColors.terracotta,
+                  ),
+                ),
+              ],
+            ),
+            style: AppTypography.display,
+          ),
           const SizedBox(height: AppSpacing.m),
           Text(
             'How well do you really speak your mother tongue?\n'
@@ -38,16 +50,13 @@ class LanguagePickScreen extends ConsumerWidget {
           for (final language in QuizLanguage.values) ...[
             OptionTile(
               label: language.label,
-              leading: Text(
-                language.badge,
-                style: AppTypography.title
-                    .copyWith(color: AppColors.amazighBlue),
-              ),
+              leading: _LanguageBadge(language: language),
               state: picked == language
                   ? OptionTileState.selected
                   : OptionTileState.idle,
-              onTap: () =>
-                  ref.read(quizControllerProvider.notifier).pickLanguage(language),
+              onTap: () => ref
+                  .read(quizControllerProvider.notifier)
+                  .pickLanguage(language),
             ),
             const SizedBox(height: AppSpacing.m),
           ],
@@ -59,11 +68,47 @@ class LanguagePickScreen extends ConsumerWidget {
             : () {
                 ref.read(analyticsProvider)
                   ..log(AnalyticsEvents.quizStarted)
-                  ..log(AnalyticsEvents.languagePicked,
-                      {'language': picked.dbValue});
+                  ..log(AnalyticsEvents.languagePicked, {
+                    'language': picked.dbValue,
+                  });
                 context.go(AppRoutes.selfId);
               },
         child: const Text('Start the quiz'),
+      ),
+    );
+  }
+}
+
+/// Fixed-size glyph chip so the three tiles align regardless of badge width.
+class _LanguageBadge extends StatelessWidget {
+  const _LanguageBadge({required this.language});
+
+  final QuizLanguage language;
+
+  @override
+  Widget build(BuildContext context) {
+    final (Color fill, Color glyph) = switch (language) {
+      QuizLanguage.darja => (AppColors.terracottaTint, AppColors.terracotta),
+      QuizLanguage.kabyle => (AppColors.tealTint, AppColors.amazighBlue),
+      QuizLanguage.both => (AppColors.sandDeep, AppColors.teal),
+    };
+
+    return Container(
+      width: 48,
+      height: 48,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: fill,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.s),
+        child: FittedBox(
+          child: Text(
+            language.badge,
+            style: AppTypography.title.copyWith(color: glyph, letterSpacing: 0),
+          ),
+        ),
       ),
     );
   }

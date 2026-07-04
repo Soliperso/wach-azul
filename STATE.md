@@ -1,5 +1,54 @@
 # STATE — Wach/Azul Quiz
 
+## Session 2026-07-03 (later) — visual polish pass
+
+### What changed
+- **Score card redesign** (first pass of the roadmap's Week-2 iteration):
+  score now rendered inside a static CustomPaint arc gauge (amazighYellow
+  on a faint track), badge moved into a pill chip, oversized faint yaz
+  watermark behind the content, hairline card border + footer divider,
+  breakdown chips get a translucent fill. New night tokens
+  (`nightDeep`, `onNightFaint`, `onNightFill`); results screen background
+  darkened to `nightDeep` so the card gradient pops, status bar forced
+  light there.
+- **Quiz-screen depth**: OptionTile states get tinted fills
+  (`terracottaTint`/`successTint`/`errorTint`) + soft shadow + selected
+  radio glyph; play/record buttons get a tint halo ring + elevation;
+  round label sits in a sandDeep pill chip; CTAs are now pill-shaped.
+- **Language pick**: two-tone headline ("Azul!" in terracotta), fixed-size
+  colored badge chips per language. Listening round labels the revealed
+  transcript ("IT SAID"). Waitlist success icon in a successTint circle.
+- **Haptics**: selection click on answer taps, medium impact on record
+  start/stop (no new dependencies; animation budget untouched — no new
+  animations anywhere).
+- Tokens-only rule re-verified by grep (hex only in app_colors.dart,
+  fontSize only in app_typography.dart). `flutter analyze` clean,
+  12/12 unit tests pass.
+
+## Session 2026-07-03 — Supabase live + launch cosmetics
+
+### What changed
+- **Supabase provisioned and wired**: project `wach-azul-quiz`
+  (ref `fvkgqtvlvldepguyyfhy`, eu-west-3, free tier), `init` migration
+  applied, both tables live with RLS. Security advisors: one expected WARN
+  (waitlist INSERT `with check (true)` — the documented write-only design).
+  Anonymous sign-ins enabled via `supabase/config.toml` + `config push`
+  (other auth settings pinned to hosted defaults so pushes don't downgrade
+  them). Keys live in gitignored `env.json`; run with
+  `flutter run --dart-define-from-file=env.json` (README updated).
+- **App icon**: replaced stock Flutter icon with generated branding —
+  amazigh-yellow yaz + terracotta DZ pill on the night score-card gradient.
+  Master at `assets/icon/icon.png`, applied via `flutter_launcher_icons`.
+- **iOS polish**: iPad orientations → portrait-only, `TARGETED_DEVICE_FAMILY`
+  → iPhone-only, launch screen tinted sand.
+- **Docs**: `docs/ROADMAP.md` created (reconstructed roadmap + backlog —
+  the PRD/roadmap previously lived outside the repo). Audio note: clips are
+  now macOS TTS placeholders (commit 6fc0668), no longer chimes.
+
+### Still blocked on Ahmed (launch blockers)
+- Native-speaker review of DRAFT content + tier names; real audio
+  recordings; then TestFlight archive/upload (signing team already set).
+
 ## Session 2026-07-02 — initial build
 
 ### What changed

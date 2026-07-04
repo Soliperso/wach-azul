@@ -1,5 +1,9 @@
 # Metrics — Supabase Studio SQL
 
+> **Superseded (2026-07-03):** the product has pivoted to a kids' (3–8)
+> heritage-language learning app — see [PRD.md](PRD.md). These queries track
+> the pre-pivot adult quiz and will be replaced when the new schema lands.
+
 Run these in the Supabase Studio SQL editor (Studio queries use the service
 role, so RLS doesn't hide rows). This is the v1 "admin dashboard" — no in-app
 dashboard gets built.

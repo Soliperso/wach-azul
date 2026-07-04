@@ -25,9 +25,21 @@ abstract final class AppColors {
   static const Color success = Color(0xFF3E7C4F);
   static const Color error = Color(0xFFB3402F);
 
+  // Soft tint fills for stateful surfaces (selected/correct/wrong tiles).
+  static const Color terracottaTint = Color(0xFFF9EAE2);
+  static const Color successTint = Color(0xFFE9F2EB);
+  static const Color errorTint = Color(0xFFF8E9E6);
+  static const Color tealTint = Color(0xFFE4EFED);
+
+  // Elevation — the only shadow color widgets may use.
+  static const Color shadow = Color(0x1A241E16);
+
   // Score card (night palette — the shareable moment)
   static const Color nightIndigo = Color(0xFF241B4D);
   static const Color nightTeal = Color(0xFF0F3A34);
+  static const Color nightDeep = Color(0xFF15102E);
   static const Color onNight = Color(0xFFFDF9F1);
   static const Color onNightSoft = Color(0xFFCBC3E3);
+  static const Color onNightFaint = Color(0x33FDF9F1);
+  static const Color onNightFill = Color(0x14FDF9F1);
 }

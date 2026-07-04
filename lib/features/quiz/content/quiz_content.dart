@@ -21,23 +21,23 @@ class QuizContent {
   factory QuizContent.forLanguage(QuizLanguage language) {
     return switch (language) {
       QuizLanguage.darja => const QuizContent(
-          comprehension: darjaComprehension,
-          vocab: darjaVocab,
-          production: darjaProduction,
-        ),
+        comprehension: darjaComprehension,
+        vocab: darjaVocab,
+        production: darjaProduction,
+      ),
       QuizLanguage.kabyle => const QuizContent(
-          comprehension: kabyleComprehension,
-          vocab: kabyleVocab,
-          production: kabyleProduction,
-        ),
+        comprehension: kabyleComprehension,
+        vocab: kabyleVocab,
+        production: kabyleProduction,
+      ),
       QuizLanguage.both => QuizContent(
-          comprehension: [
-            ...darjaComprehension.take(3),
-            ...kabyleComprehension.take(2),
-          ],
-          vocab: [...darjaVocab.take(4), ...kabyleVocab.take(3)],
-          production: [...darjaProduction.take(2), ...kabyleProduction.take(1)],
-        ),
+        comprehension: [
+          ...darjaComprehension.take(3),
+          ...kabyleComprehension.take(2),
+        ],
+        vocab: [...darjaVocab.take(4), ...kabyleVocab.take(3)],
+        production: [...darjaProduction.take(2), ...kabyleProduction.take(1)],
+      ),
     };
   }
 }

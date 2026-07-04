@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -29,56 +30,74 @@ class OptionTile extends StatelessWidget {
     final (Color border, Color fill, double borderWidth) = switch (state) {
       OptionTileState.idle => (AppColors.outline, AppColors.surface, 1),
       OptionTileState.selected => (
-          AppColors.terracotta,
-          AppColors.surface,
-          2
-        ),
-      OptionTileState.correct => (
-          AppColors.success,
-          AppColors.surface,
-          2
-        ),
-      OptionTileState.wrong => (AppColors.error, AppColors.surface, 2),
+        AppColors.terracotta,
+        AppColors.terracottaTint,
+        2,
+      ),
+      OptionTileState.correct => (AppColors.success, AppColors.successTint, 2),
+      OptionTileState.wrong => (AppColors.error, AppColors.errorTint, 2),
     };
 
-    return Material(
-      color: fill,
-      borderRadius: BorderRadius.circular(AppRadius.md),
-      child: InkWell(
-        onTap: onTap,
+    return DecoratedBox(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.md),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.l,
-            vertical: AppSpacing.l,
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.shadow,
+            blurRadius: 10,
+            offset: Offset(0, 3),
           ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            border: Border.all(color: border, width: borderWidth),
-          ),
-          child: Row(
-            children: [
-              if (leading != null) ...[
-                leading!,
-                const SizedBox(width: AppSpacing.m),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label, style: AppTypography.bodyStrong),
-                    if (detail != null) ...[
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(detail!, style: AppTypography.caption),
+        ],
+      ),
+      child: Material(
+        color: fill,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        child: InkWell(
+          onTap: onTap == null
+              ? null
+              : () {
+                  HapticFeedback.selectionClick();
+                  onTap!();
+                },
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.l,
+              vertical: AppSpacing.l,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              border: Border.all(color: border, width: borderWidth),
+            ),
+            child: Row(
+              children: [
+                if (leading != null) ...[
+                  leading!,
+                  const SizedBox(width: AppSpacing.m),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label, style: AppTypography.bodyStrong),
+                      if (detail != null) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(detail!, style: AppTypography.caption),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              if (state == OptionTileState.correct)
-                const Icon(Icons.check_circle, color: AppColors.success),
-              if (state == OptionTileState.wrong)
-                const Icon(Icons.cancel, color: AppColors.error),
-            ],
+                if (state == OptionTileState.selected)
+                  const Icon(
+                    Icons.radio_button_checked,
+                    color: AppColors.terracotta,
+                  ),
+                if (state == OptionTileState.correct)
+                  const Icon(Icons.check_circle, color: AppColors.success),
+                if (state == OptionTileState.wrong)
+                  const Icon(Icons.cancel, color: AppColors.error),
+              ],
+            ),
           ),
         ),
       ),
